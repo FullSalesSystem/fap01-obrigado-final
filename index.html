@@ -293,24 +293,9 @@
     })();
   </script>
   <script>
-  /* 30/11/2026: com ?sid=, os botoes de WhatsApp vao para o CRM, que manda o lead para o WhatsApp do SDR
-     dono do negocio (ou para o numero geral, se ainda nao tem dono ou o chip do SDR esta desconectado). */
-  (function(){
-    var base = (new URLSearchParams(location.search).get('sid') || '').split(':')[0];
-    if (!/^[A-Za-z0-9_.-]{8,120}$/.test(base)) return;
-    var url = 'https://crm.fullsalessystem.com.br/api/w/' + encodeURIComponent(base);
-    document.querySelectorAll('a[href*="wa.me/5511955021415"]').forEach(function(a){ a.href = url; });
-    /* O decorador de UTM copia a URL inteira (nome, e-mail, telefone) para os links: no clique, volta ao link limpo. */
-    document.addEventListener('click', function(e){
-      var a = e.target && e.target.closest ? e.target.closest('a[href*="/api/w/"]') : null;
-      if (a) a.href = url;
-    }, true);
-  })();
-  </script>
-  <script>
   /* Conversao Meta: clique no WhatsApp = Contact (pixel vem via GTM) */
   document.addEventListener('click', function(e){
-    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"],a[href*="/api/w/"]') : null;
+    var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
     if (a && typeof fbq === 'function') fbq('track', 'Contact');
   });
   </script>
