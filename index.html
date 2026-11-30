@@ -293,6 +293,31 @@
     })();
   </script>
   <script>
+  /* 30/11/2026: depois de 60 s com a pagina aberta, abre sozinho o WhatsApp do time (numero geral, o mesmo dos botoes).
+     Conta so com a aba visivel; qualquer clique na pagina cancela (o lead ja esta interagindo). */
+  (function(){
+    var url = 'https://wa.me/5511955021415?text=' + encodeURIComponent('Quero pular a fila');
+    var resta = 60, aviso = document.createElement('p'), timer;
+    aviso.className = 'whatsapp-cta-subtitle';
+    aviso.style.cssText = 'margin:12px 0 0;font-size:14px;opacity:.85';
+    var cta = document.querySelector('.whatsapp-cta-btn');
+    if (!cta) return;
+    cta.insertAdjacentElement('afterend', aviso);
+    function pinta() { aviso.textContent = 'Abrindo seu WhatsApp com o nosso time em ' + resta + 's'; }
+    function cancela() { clearInterval(timer); aviso.remove(); document.removeEventListener('click', cancela, true); }
+    pinta();
+    timer = setInterval(function(){
+      if (document.visibilityState !== 'visible') return;
+      resta -= 1;
+      if (resta > 0) return pinta();
+      clearInterval(timer);
+      aviso.textContent = 'Abrindo seu WhatsApp...';
+      location.href = url;
+    }, 1000);
+    document.addEventListener('click', cancela, true);
+  })();
+  </script>
+  <script>
   /* Conversao Meta: clique no WhatsApp = Contact (pixel vem via GTM) */
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
