@@ -27,6 +27,21 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
   </style>
   <link rel="stylesheet" href="style.min.css?v=20261124" />
+  <style>
+  /* 30/11/2026 UX: horario marcado + salvar na agenda; botao flutuante some quando o CTA ou o video estao na tela */
+  .ligacao{max-width:520px;margin:22px auto 0;padding:18px 18px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-align:center}
+  .ligacao-rotulo{font-size:13px;font-weight:700;color:#ff8aa2;margin:0}
+  .ligacao-quando{font-family:'Sora',sans-serif;font-size:clamp(18px,4.8vw,21px);font-weight:700;color:#fff;margin:4px 0 6px;text-wrap:balance}
+  .ligacao-fuso{font-size:14px;color:#c9d3e2;margin:0;text-wrap:pretty}
+  .ligacao-acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .ligacao-btn{flex:1 1 200px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;border-radius:12px;background:#fff;color:#0b0e1a;font-weight:700;font-size:15px;text-decoration:none}
+  .ligacao-btn--alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+  .ligacao-btn:focus-visible{outline:3px solid #ff063c;outline-offset:2px}
+  .whatsapp-float{transition:opacity .25s ease,transform .25s ease}
+  .whatsapp-float.is-oculto{opacity:0;transform:translateY(12px);pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.whatsapp-float{transition:none}}
+  </style>
+
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -51,7 +66,7 @@
   <div class="notif-bar">
     <p>
       <span class="dot"></span>
-      PASSO 3 de 3: Parabéns, seu pré agendamento foi concluído com sucesso.
+      <span id="notif-txt">Passo 3 de 3: cadastro concluído.</span>
     </p>
   </div>
 
@@ -62,15 +77,21 @@
     </h1>
 
     <p class="subtitle">
-      Assista o vídeo abaixo para entender melhor os próximos passos
+      Assista ao vídeo abaixo para chegar preparado.
     </p>
+    <!-- 30/11/2026: horario escolhido na agenda (?inicio=ISO) + salvar no calendario -->
+    <div class="ligacao" id="ligacao" hidden>
+      <p class="ligacao-rotulo">Sua preferência de horário</p>
+      <p class="ligacao-quando" id="ligacao-quando"></p>
+      <p class="ligacao-fuso">É um pré-agendamento: antes desse horário, o especialista entra em contato por ligação e WhatsApp para confirmar. Se ele não estiver disponível, vocês combinam outro.</p>
+    </div>
   </section>
 
   <!-- WHATSAPP CTA -->
   <section class="whatsapp-cta-section">
     <div class="whatsapp-cta-card">
       <h2 class="whatsapp-cta-title">Atendimento prioritário no WhatsApp</h2>
-      <p class="whatsapp-cta-subtitle">Fale agora com o time e adiante sua análise — resposta em minutos no horário comercial.</p>
+      <p class="whatsapp-cta-subtitle">Fale agora com o time e adiante sua análise. Resposta em minutos no horário comercial.</p>
       <a href="https://wa.me/5511955021415?text=Quero%20pular%20a%20fila" target="_blank" rel="noopener" class="whatsapp-cta-btn">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         Chamar no WhatsApp agora
@@ -87,7 +108,7 @@
           <div class="dot-circle"></div>
           <div class="dot-circle"></div>
         </div>
-        <p>Próximos Passos — Assista agora</p>
+        <p>Próximos passos: assista agora</p>
       </div>
       <div class="video-card-body">
         <vturb-smartplayer id="vid-6843286d92e4f2ececa984de" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>
@@ -102,31 +123,7 @@
 
   </section>
 
-  <!-- FULL SALES FLIX -->
-  <section class="flix-section">
-    <div class="flix-card">
-      <p class="flix-card-eyebrow">Enquanto isso, use esse tempo a seu favor...</p>
-      <h3 class="flix-card-title">A <span>Full Sales Academy</span> é uma biblioteca <span>gratuita</span> com playbooks, estudos de caso, guias práticos e workshops com especialistas.</h3>
-
-      <div class="flix-gallery">
-        <img src="assets/flix-playbook.webp" width="400" height="600" alt="Playbook Interno de Estruturação Comercial 3.0" loading="lazy" />
-        <img src="assets/flix-guia-social.webp" width="400" height="600" alt="Guia Prático de Social Selling" loading="lazy" />
-        <img src="assets/flix-estudo-caso.webp" width="400" height="600" alt="Estudo de Caso: Gabriel Bueno" loading="lazy" />
-        <img src="assets/flix-bonus-talk.webp" width="400" height="600" alt="Talk com Alfredo Soares" loading="lazy" />
-        <img src="assets/flix-bonus-workshop.webp" width="400" height="600" alt="Workshop de Social Selling" loading="lazy" />
-        <img src="assets/flix-bonus-apresentacao.webp" width="400" height="600" alt="Como fazer uma apresentação comercial" loading="lazy" />
-        <img src="assets/flix-podcast-faixa-preta.webp" width="400" height="600" alt="Podcast Comercial Faixa Preta" loading="lazy" />
-        <img src="assets/flix-podcast-full-sales.webp" width="400" height="600" alt="Podcast Full Sales" loading="lazy" />
-      </div>
-
-      <a href="https://aulagratuita.fullsalessystem.com/" target="_blank" rel="noopener" class="flix-card-btn">
-        Acesse agora gratuitamente &rarr;
-      </a>
-      <p class="flix-card-footer">
-        Acesso imediato &nbsp;·&nbsp; +700 empresas estruturadas
-      </p>
-    </div>
-  </section>
+  <!-- 30/11/2026: sai o bloco da Full Sales Academy; o unico botao da pagina e o do WhatsApp -->
 
   <!-- TESTIMONIALS -->
   <section class="testimonials">
@@ -189,7 +186,6 @@
         <svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         CHAMAR NO WHATSAPP AGORA
       </a>
-      <a href="https://aulagratuita.fullsalessystem.com/" target="_blank" rel="noopener" class="exit-popup-alt" data-exit-cta="academy">Ou conheça a Full Sales Academy — plataforma gratuita de playbooks e workshops &rarr;</a>
     </div>
   </div>
 
@@ -291,6 +287,42 @@
         });
       });
     })();
+  </script>
+  <script>
+  /* 30/11/2026: horario marcado na agenda do FAP01 (?inicio= ISO UTC) ou "pode me ligar agora" (?agora=1). */
+  (function(){
+    var q = new URLSearchParams(location.search);
+    var notif = document.getElementById('notif-txt');
+    if (q.get('ligando') || q.get('fila')) return; /* 3C Plus: o titulo ja fala da ligacao */
+    var h1 = document.querySelector('.hero h1');
+    if (q.get('agora') === '1') {
+      notif.textContent = 'Passo 3 de 3: pedido de ligação recebido.';
+      h1.innerHTML = 'Um especialista vai <span class="accent">te ligar em instantes</span>';
+      return;
+    }
+    var ini = q.get('inicio') || '';
+    var t = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(ini) ? new Date(ini) : null;
+    if (!t || isNaN(t) || t.getTime() < Date.now() - 36e5) return;
+    var fmt = function(o){ return new Intl.DateTimeFormat('pt-BR', Object.assign({ timeZone: 'America/Sao_Paulo' }, o)).format(t); };
+    var dia = fmt({ weekday: 'long' }), data = fmt({ day: '2-digit', month: '2-digit' }), hora = fmt({ hour: '2-digit', minute: '2-digit' });
+    notif.textContent = 'Passo 3 de 3: preferência de horário recebida.';
+    h1.innerHTML = 'O especialista vai falar com você <span class="accent">para confirmar o horário</span>';
+    document.getElementById('ligacao-quando').textContent = dia.charAt(0).toUpperCase() + dia.slice(1) + ', ' + data + ', por volta das ' + hora;
+    document.getElementById('ligacao').hidden = false;
+    var sub = document.querySelector('.hero .subtitle'); if (sub) sub.textContent = 'Enquanto isso, assista ao vídeo de próximos passos logo abaixo.';
+  })();
+  /* Botao flutuante de WhatsApp some enquanto o CTA principal ou o video estao na tela (nao cobre o video). */
+  (function(){
+    var f = document.querySelector('.whatsapp-float');
+    var alvos = [document.querySelector('.whatsapp-cta-section'), document.querySelector('.video-section')].filter(Boolean);
+    if (!f || !alvos.length || !('IntersectionObserver' in window)) return;
+    var vis = new Set();
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); });
+      f.classList.toggle('is-oculto', vis.size > 0);
+    }, { threshold: 0.15 });
+    alvos.forEach(function(a){ io.observe(a); });
+  })();
   </script>
   <script>
   /* 30/11/2026: depois de 60 s com a pagina aberta, abre sozinho o WhatsApp do time (numero geral, o mesmo dos botoes).
